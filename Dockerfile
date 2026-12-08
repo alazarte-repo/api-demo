@@ -6,7 +6,7 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev && mkdir -p node_modules
 
 # Etapa 2: Imagen productiva
 FROM node:20-alpine AS production
