@@ -1,0 +1,13 @@
+# Workflow principal de CI de la API Demo
+name: API Demo CI
+
+# Ejecutar cuando se actualice la rama main
+on:
+  push:
+    branches:
+      - main
+
+# Permisos para consumir el workflow y publicar en GHCR
+permissions:
+  contents: read
+  packages: write
