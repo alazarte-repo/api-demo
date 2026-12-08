@@ -1,0 +1,9 @@
+{
+  "name": "api-demo",
+  "version": "1.0.0",
+  "description": "API de demostracion para el TP de GitHub Actions",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}
