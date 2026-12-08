@@ -11,3 +11,15 @@ on:
 permissions:
   contents: read
   packages: write
+
+# Cancelar ejecuciones anteriores de la misma rama
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Invocar el workflow centralizado de ci-central
+  ci:
+    uses: alazarte-repo/ci-central/.github/workflows/ci-reutilizable.yml@main
+    with:
+      image-name: api-demo
