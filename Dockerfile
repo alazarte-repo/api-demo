@@ -15,6 +15,8 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
+RUN npm install --global npm@latest
+
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/package*.json ./
 COPY src/ ./src/
