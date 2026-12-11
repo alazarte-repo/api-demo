@@ -1,4 +1,3 @@
-
 # Etapa 1: Preparacion de la aplicacion
 FROM node:20-alpine AS build
 
@@ -8,8 +7,8 @@ COPY package*.json ./
 
 RUN npm ci --omit=dev && mkdir -p node_modules
 
-# Etapa 2: Imagen productiva
-FROM node:20-alpine AS production
+# Etapa 2: Imagen productiva vulnerable para la prueba
+FROM node:14-alpine AS production
 
 WORKDIR /app
 
