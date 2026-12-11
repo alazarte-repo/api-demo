@@ -23,3 +23,16 @@ jobs:
     uses: alazarte-repo/ci_central/.github/workflows/ci-reutilizable.yml@main
     with:
       image-name: api-demo
+
+  # Simular el despliegue a producción
+  despliegue-simulado:
+    name: Despliegue simulado a Producción
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: Produccion
+    permissions:
+      contents: read
+    steps:
+      - name: Iniciar despliegue
+        run: echo "Iniciando despliegue hacia Producción"
